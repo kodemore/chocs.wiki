@@ -122,8 +122,17 @@ chocs.serve(app)
 
 **`chocs.Request.method`** : _`chocs.HttpMethod`_
 
-Contains http request method for this request.
+Contains HTTP request's method for this request.
 
 
 **`chocs.Request.path`** : _`str`_
 
+Contains HTTP request's path for this request.
+
+**`chocs.Request.query_string`** : _`chocs.HttpQueryString`_
+
+Contains HTTP request's query string stored as dict like object. 
+
+**`chocs.Request.path_parameters`** : _`typing.Dict[str, str]`_
+
+If route for the requests specifies any parameters like `/user/{user_id}`, those parameters can be accessed through `path_parameters` attribute.
