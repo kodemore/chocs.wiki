@@ -136,6 +136,17 @@ def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
 chocs.serve(app)
 ```
 
+## Comparing requests objects
+
+Framework also provides interface to compare if two different instances of `chocs.HttpRequest` are equal. This scenario may be useful while running test suits. 
+
+Two requests are equal if:
+- their methods match
+- their headers match
+- their paths match
+- their query strings match
+
+
 # API
 
 ## Attributes
@@ -149,10 +160,61 @@ Contains HTTP request's method for this request.
 
 Contains HTTP request's path for this request.
 
+
 **`chocs.Request.query_string`** : _`chocs.HttpQueryString`_
 
 Contains HTTP request's query string stored as dict like object. 
 
+
 **`chocs.Request.path_parameters`** : _`typing.Dict[str, str]`_
 
 If route for the requests specifies any parameters like `/user/{user_id}`, those parameters can be accessed through `path_parameters` attribute.
+
+
+**`chocs.Request.route`** : _`chocs.Route`_
+
+Contains the route that was matched during processing HTTP request.
+
+
+**`chocs.Request.attributes`** : _`typing.Dict[str, typing.Any]`_
+
+Contains various attributes assigned by the environment in which `chocs` is running.
+
+
+**`chocs.Request.headers`** : _`chocs.HttpHeaders`_
+
+Contains dict like object which simplifies accessing HTTP request headers. 
+> This attribute is read-only, every-time it is accessed the copy of locally stored headers are returned. Modifying this attribute will not have an effect on actual request object.
+
+
+**`chocs.Request.cookies`** : _`chocs.HttpCookieJar`_
+
+Contains HTTP request cookies stored as a dict like object. 
+> This attribute is read-only, every-time it is accessed the copy of locally stored cookies are returned. Modifying this attribute will not have an effect on actual request object.
+
+**`chocs.Request.body`** : _`io.BytesIO`_
+
+Contains data sent by client stored as byte object.
+
+
+**`chocs.Request.parsed_body`** : _`chocs.HttpMessage`_
+
+Contains special interface to simplify working with request data.
+
+Depending on the HTTP request's content type header parsed body might be an instance of one of the following classes:
+- `chocs.FormHttpMessage` for requests containing form data which content type header is set to `application/x-www-form-urlencoded`
+- `chocs.MultipartHttpMessage` for requests containing files and form data which content type header is set to `multipart/form-data`
+- `chocs.JsonHttpMessage` for requests with json data which content type header is set to `application/json`
+- `chocs.YamlHttpMessage` for request with yaml data which content type header is set to `text/yaml`, `text/x-yaml`, `application/x-yaml`
+
+
+## Methods
+
+**`chocs.Request.as_str()`** : _`str`_
+
+Returns HTTP request's string representation.
+
+**`chocs.Request.as_dict()`** : _`dict`_
+
+Returns HTTP request's dict representation if any available
+
