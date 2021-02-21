@@ -11,9 +11,9 @@
 
 ### Application
 
-### WSGI Support
+### WSGI Integration
 
-### AWS Serverless Application Support
+### AWS Serverless Integration
 
 ### Routing
 
