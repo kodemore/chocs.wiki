@@ -42,7 +42,8 @@
 - [Comparing requests objects](/kodemore/chocs/wiki/request#comparing-requests-objects)
 - [API](/kodemore/chocs/wiki/request#api)
 
-### Response
+### [Response](/kodemore/chocs/wiki/response)
+- [API](/kodemore/chocs/wiki/response#api)
 
 ### Testing
 
