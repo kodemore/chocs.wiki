@@ -98,6 +98,24 @@ chocs.serve(app)
 
 > Note: Same example can be used for handling yaml requests.
 
+## Accessing request's headers
+
+HTTP Request headers can be accessed through `chocs.HttpRequest.headers` property which returns dict like `chocs.HttpHeaders` object.
+
+```python
+import chocs
+
+app = chocs.Application()
+
+@app.get("/example")
+def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
+    content_type = request.headers.get("content-type", "text/plain")
+
+    return chocs.HttpResponse(f"Your Content-Type header is: {content_type}")
+
+chocs.serve(app)
+```
+
 # API
 
 ## Attributes
