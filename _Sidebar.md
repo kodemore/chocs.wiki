@@ -38,6 +38,7 @@
 - [Accessing request's parsed body](/kodemore/chocs/wiki/request#accessing-requests-parsed-body)
 - [Accessing request's headers](/kodemore/chocs/wiki/request#accessing-requests-headers)
 - [Accessing path's parameters](/kodemore/chocs/wiki/request#accessing-paths-parameters)
+- [Reading client cookies](/kodemore/chocs/wiki/request#reading-client-cookies)
 - [Comparing requests objects](/kodemore/chocs/wiki/request#comparing-requests-objects)
 - [API](/kodemore/chocs/wiki/request#api)
 
