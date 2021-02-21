@@ -18,6 +18,8 @@
 - [Creating new application](/kodemore/chocs/wiki/Application#creating-new-application)
 - [Registering a controller](/kodemore/chocs/wiki/Application#registering-a-controller)
 - [Grouping controllers](/kodemore/chocs/wiki/Application#grouping-controllers)
+- [Registering middleware](/kodemore/chocs/wiki/Application#registering-middleware)
+- [Dynamically loading modules](/kodemore/chocs/wiki/Application#dynamically-loading-modules)
 
 ### WSGI Integration
 
