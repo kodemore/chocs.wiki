@@ -4,7 +4,7 @@ A `chocs.HttpRequest ` stores everything about HTTP request and provides handy i
 `chocs.HttpRequest` class also provides an abstraction around WSGI's, AWS and in future other environments in which `chocs` may be running.
 
 
-## Reading request contents
+## Reading request's body
 
 Accessing request's contents is similar to reading a file. When `chocs.HttpRequest.body` is accessed it returns a copy of `io.BytesIO` instance stored within the request object.
 
@@ -22,7 +22,7 @@ def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
 chocs.serve(app)
 ```
 
-## Accessing parsed request body
+## Accessing request's parsed body
 
 To simplify daily tasks when working with requests containing specific data, `chocs.HttpRequest` provides additional attribute - `parsed_body`. 
 
@@ -61,7 +61,7 @@ def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
 chocs.serve(app)
 ```
 
-### Working with json requests
+### Working with json/yaml requests
 
 Having the following curl request:
 ```curl
@@ -86,6 +86,7 @@ def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
 chocs.serve(app)
 ```
 
+> Note: Same example can be used for handling yaml requests.
 
 # API
 
