@@ -1,13 +1,13 @@
 ### [Chocs](/kodemore/chocs/wiki/Home)
 
 ### [Fundamental Concepts](/kodemore/chocs/wiki/Fundamental-concepts)
-- [Application flow](#application-flow)
-- [Application](#application)
-- [Request](#request)
-- [Response](#response)
-- [Routing](#routing)
-- [Controller](#controller)
-- [Middleware](#middleware)
+- [Application flow](/kodemore/chocs/wiki/Fundamental-concepts#application-flow)
+- [Application](/kodemore/chocs/wiki/Fundamental-concepts#application)
+- [Request](/kodemore/chocs/wiki/Fundamental-concepts#request)
+- [Response](/kodemore/chocs/wiki/Fundamental-concepts#response)
+- [Routing](/kodemore/chocs/wiki/Fundamental-concepts#routing)
+- [Controller](/kodemore/chocs/wiki/Fundamental-concepts#controller)
+- [Middleware](/kodemore/chocs/wiki/Fundamental-concepts#middleware)
 
 ### Application
 
