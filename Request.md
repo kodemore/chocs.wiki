@@ -183,7 +183,7 @@ Contains the route that was matched during processing HTTP request.
 
 **`chocs.Request.attributes`** : _`typing.Dict[str, typing.Any]`_
 
-Contains various attributes assigned by the environment in which `chocs` is running.
+Contains various attributes assigned by the environment in which `chocs` is running, eg.: `aws_event` or `aws_context` for AWS Lambda environment.
 
 
 **`chocs.Request.headers`** : _`chocs.HttpHeaders`_
