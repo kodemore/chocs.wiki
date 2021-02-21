@@ -144,6 +144,7 @@ def read_cookies(request: chocs.HttpRequest) -> chocs.HttpResponse:
     return chocs.HttpResponse(body=message)
 
 chocs.serve(http)
+```
 
 ## Comparing requests objects
 
