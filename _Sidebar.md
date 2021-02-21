@@ -15,6 +15,10 @@
 
 ### AWS Serverless Integration
 
+### Azure Functions Integration
+
+### Google Functions Integration
+
 ### Routing
 
 ### [Request](/kodemore/chocs/wiki/request)
