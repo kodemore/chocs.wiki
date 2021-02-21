@@ -11,6 +11,10 @@
 
 ### Application
 
+### WSGI Support
+
+### AWS Serverless Application Support
+
 ### Routing
 
 ### [Request](/kodemore/chocs/wiki/request)
@@ -24,8 +28,6 @@
 ### Response
 
 ### Middleware
-
-### AWS Integration
 
 ### OpenAPI Integration
 
