@@ -47,6 +47,7 @@ with my_app.group("/hello") as hello_group:
         return chocs.HttpResponse("Hello Tom!")
 
 with my_app.group("/goodbye") as goodbye_group:
+
     @goodbye_group.get("/tom")
     def hello_john(request:chocs.HttpRequest) -> chocs.HttpResponse:
         return chocs.HttpResponse("Goodbye Tom!")
