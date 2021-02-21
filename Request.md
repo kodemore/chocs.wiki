@@ -54,12 +54,38 @@ app = chocs.Application()
 
 @app.post("/hello")
 def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
-    form_data = request.parsed_body
+    body = request.parsed_body
     
-    return chocs.HttpResponse(f"Hello {form_data['first_name']} {form_data['last_name']}")
+    return chocs.HttpResponse(f"Hello {body['first_name']} {body['last_name']}")
 
 chocs.serve(app)
 ```
+
+### Working with json requests
+
+Having the following curl request:
+```curl
+curl --header "Content-Type: application/json" \
+  --request POST \
+  --data '{"first_name":"John","last_name":"Doe"}' \
+  http://localhost/hello
+```
+
+The following is example how to handle it:
+```python
+import chocs
+
+app = chocs.Application()
+
+@app.post("/hello")
+def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
+    body = request.parsed_body
+    
+    return chocs.HttpResponse(f"Hello {body['first_name']} {body['last_name']}")
+
+chocs.serve(app)
+```
+
 
 # API
 
