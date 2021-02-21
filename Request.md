@@ -10,6 +10,7 @@ A `chocs.HttpRequest ` stores everything about HTTP request and provides handy i
   - [Working with http forms](#working-with-http-forms)
   - [Working with json/yaml requests](#working-with-jsonyaml-requests)
 - [Accessing request's headers](#accessing-requests-headers)
+- [Accessing path's parameters](#accessing-paths-parameters)
 - [API](#api)
   - [Attributes](#attributes)
 
@@ -112,6 +113,25 @@ def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
     content_type = request.headers.get("content-type", "text/plain")
 
     return chocs.HttpResponse(f"Your Content-Type header is: {content_type}")
+
+chocs.serve(app)
+```
+
+
+## Accessing path's parameters
+
+When your application defined parametrised routes, you can access their values through `chocs.HttpRequest.path_parameters` attribute like in the example below:
+
+```python
+import chocs
+
+app = chocs.Application()
+
+@app.get("/user/{user_id}")
+def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
+    user_id = request.path_parameters["user_id"]
+
+    return chocs.HttpResponse(f"Your user id is: {user_id}")
 
 chocs.serve(app)
 ```
