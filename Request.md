@@ -11,6 +11,7 @@ A `chocs.HttpRequest ` stores everything about HTTP request and provides handy i
   - [Working with json/yaml requests](#working-with-jsonyaml-requests)
 - [Accessing request's headers](#accessing-requests-headers)
 - [Accessing path's parameters](#accessing-paths-parameters)
+- [Comparing requests objects](#comparing-requests-objects)
 - [API](#api)
   - [Attributes](#attributes)
 
@@ -140,11 +141,14 @@ chocs.serve(app)
 
 Framework also provides interface to compare if two different instances of `chocs.HttpRequest` are equal. This scenario may be useful while running test suits. 
 
-Two requests are equal if:
-- their methods match
-- their headers match
-- their paths match
-- their query strings match
+Two instances of request are equal if:
+- their methods are the same
+- their headers  are the same
+- their paths  are the same
+- their query strings  are the same
+- size of requests body is the same 
+
+> Request content body is not compared instead only their size is
 
 
 # API
