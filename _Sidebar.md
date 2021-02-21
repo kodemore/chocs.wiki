@@ -15,8 +15,8 @@
 
 ### [Application](https://github.com/kodemore/chocs/wiki/Application)
 
-- [Creating a new application](/kodemore/chocs/wiki/Application#creating-a-new-application)
-- [Registering new controller](/kodemore/chocs/wiki/Application#registering-new-controller)
+- [Creating new application](/kodemore/chocs/wiki/Application#creating-new-application)
+- [Registering controller](/kodemore/chocs/wiki/Application#registering-controller)
 - [Grouping controllers](/kodemore/chocs/wiki/Application#grouping-controllers)
 
 ### WSGI Integration
