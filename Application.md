@@ -15,7 +15,7 @@ my_app = chocs.Application()
 
 The above example is the simplest application you can ever create. It does nothing for now, but with it you can now; register controllers, define submodules and load modules on runtime.
 
-## Registering controller
+## Registering a controller
 
 The following code registers new resource within our application, that is available under `/hello` path and handled by `my_controller` controller.
 
