@@ -1,5 +1,29 @@
 ## Running application with build-in bjoern support
 
+Fast And Ultra-Lightweight HTTP/1.1 WSGI Server, if you haven't heard about it, I highly recommend to [check it out](https://github.com/jonashaag/bjoern).
+
+`main.py`
+```
+import chocs
+
+app = chocs.Application()
+
+
+@app.get("/hello/{name}")
+def hello(request: chocs.HttpRequest) -> chocs.HttpResponse:
+    return HttpResponse(body=f"Hello {request.path_parameters['name']}!")
+
+chocs.serve(app)
+```
+
+To run application with [bjoern](https://github.com/jonashaag/bjoern) package, the following function can be used
+
+**`chocs.serve`**(**`app`**: _`chocs.Application`_, **`host`**: _`str`_ = `"127.0.0.1"`, **`port`**:_`int`_ = `80`, **`debug`**: _`bool`_ = `False`)
+
+- `app` argument should point to your application
+- `host` defines your host by default it is your localhost
+- `port` defined port on which server will listen for connections
+- `debug` turns on or off detailed error messages in the logs
 
 ## Running application with WSGI server
 This tutorial will use Gunicorn as example server, this tutorial also assumes you have installed on your local machine:
