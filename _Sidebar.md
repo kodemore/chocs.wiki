@@ -15,6 +15,10 @@
 
 ### [Application](https://github.com/kodemore/chocs/wiki/Application)
 
+- [Creating a new application](/kodemore/chocs/wiki/Application#creating-a-new-application)
+- [Registering new controller](/kodemore/chocs/wiki/Application#registering-new-controller)
+- [Grouping controllers](/kodemore/chocs/wiki/Application#grouping-controllers)
+
 ### WSGI Integration
 
 ### AWS Serverless Integration
