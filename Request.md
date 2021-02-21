@@ -3,6 +3,16 @@ A `chocs.HttpRequest ` stores everything about HTTP request and provides handy i
 
 `chocs.HttpRequest` class also provides an abstraction around WSGI's, AWS and in future other environments in which `chocs` may be running.
 
+## Table of contents
+
+- [Reading request's body](#reading-requests-body)
+- [Accessing request's parsed body](#accessing-requests-parsed-body)
+  - [Working with http forms](#working-with-http-forms)
+  - [Working with json/yaml requests](#working-with-jsonyaml-requests)
+
+- [API](#api)
+  - [Attributes](#attributes)
+
 
 ## Reading request's body
 
