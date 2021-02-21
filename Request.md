@@ -9,7 +9,7 @@ A `chocs.HttpRequest ` stores everything about HTTP request and provides handy i
 - [Accessing request's parsed body](#accessing-requests-parsed-body)
   - [Working with http forms](#working-with-http-forms)
   - [Working with json/yaml requests](#working-with-jsonyaml-requests)
-
+- [Accessing request's headers](#accessing-requests-headers)
 - [API](#api)
   - [Attributes](#attributes)
 
