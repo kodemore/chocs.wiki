@@ -14,6 +14,7 @@ A `chocs.HttpRequest ` stores everything about HTTP request and provides handy i
 - [Comparing requests objects](#comparing-requests-objects)
 - [API](#api)
   - [Attributes](#attributes)
+  - [Methods](#methods)
 
 
 ## Reading request's body
