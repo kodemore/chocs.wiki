@@ -201,11 +201,11 @@ Depending on the HTTP request's content type header parsed body might be an inst
 
 ## Methods
 
-**`chocs.HttpRequest.as_str()`** : _`str`_
+**`chocs.HttpRequest.as_str()`** -> _`str`_
 
 Returns HTTP request's string representation.
 
-**`chocs.HttpRequest.as_dict()`** : _`dict`_
+**`chocs.HttpRequest.as_dict()`** -> _`dict`_
 
 Returns HTTP request's dict representation if any available
 
