@@ -1,7 +1,7 @@
 `chocs.Application` class is a base block for building your applications. It is always your starting point, application provides features like:
 
 - register controllers
-- defining submodules (sub applications)
+- grouping controllers 
 - registering middlewares
 - dynamically loading modules
 
@@ -27,3 +27,28 @@ def my_controller(request:chocs.HttpRequest) -> chocs.HttpResponse:
     return chocs.HttpResponse("Hello!")
 ```
 
+
+## Grouping controllers
+
+```python
+
+import chocs
+
+my_app = chocs.Application()
+
+with my_app.group("/hello") as hello_group:
+    
+    @hello_group.get("/john")
+    def hello_john(request:chocs.HttpRequest) -> chocs.HttpResponse:
+        return chocs.HttpResponse("Hello John!")
+
+    @hello_group.get("/tom")
+    def hello_john(request:chocs.HttpRequest) -> chocs.HttpResponse:
+        return chocs.HttpResponse("Hello Tom!")
+
+with my_app.group("/goodbye") as goodbye_group:
+    @goodbye_group.get("/tom")
+    def hello_john(request:chocs.HttpRequest) -> chocs.HttpResponse:
+        return chocs.HttpResponse("Goodbye Tom!")
+
+```
