@@ -68,7 +68,7 @@ import chocs
 my_app = chocs.Application(chocs.middleware.ParsedBodyMiddleware())
 ```
 
-More about middleware can be found in the following [link](/kodemore/chocs/)
+More about middleware can be found in the following [link](/kodemore/chocs/wiki/Middleware)
 
 ## Dynamically loading modules
 
