@@ -3,20 +3,6 @@ A `chocs.HttpRequest ` stores everything about HTTP request and provides handy i
 
 `chocs.HttpRequest` class also provides an abstraction around WSGI's, AWS and in future other environments in which `chocs` may be running.
 
-## Table of contents
-
-- [Reading request's body](#reading-requests-body)
-- [Accessing request's parsed body](#accessing-requests-parsed-body)
-  - [Working with http forms](#working-with-http-forms)
-  - [Working with json/yaml requests](#working-with-jsonyaml-requests)
-- [Accessing request's headers](#accessing-requests-headers)
-- [Accessing path's parameters](#accessing-paths-parameters)
-- [Comparing requests objects](#comparing-requests-objects)
-- [API](#api)
-  - [Attributes](#attributes)
-  - [Methods](#methods)
-
-
 ## Reading request's body
 
 Accessing request's contents is similar to reading a file. When `chocs.HttpRequest.body` is accessed it returns a copy of `io.BytesIO` instance stored within the request object.
