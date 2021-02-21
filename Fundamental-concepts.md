@@ -10,6 +10,13 @@ Client performs a HTTP request to your application, this request is handled by t
 
 ## Application 
 
-## Middleware
+## Request
+
+## Response
+
+## Routing 
 
 ## Controller
+
+## Middleware
+
