@@ -2,7 +2,7 @@
 
 - register controllers
 - grouping controllers 
-- registering middlewares
+- registering middleware
 - dynamically loading modules
 
 ## Creating new application
@@ -56,3 +56,22 @@ with my_app.group("/goodbye") as goodbye_group:
         return chocs.HttpResponse("Goodbye Tom!")
 
 ```
+
+## Registering middleware
+
+Middleware can be passed to `chocs.Application`'s initialiser. Consider the following example:
+
+```python
+
+import chocs
+
+my_app = chocs.Application(chocs.middleware.ParsedBodyMiddleware())
+```
+
+More about middleware can be found in the following [link](/kodemore/chocs/)
+
+## Dynamically loading modules
+
+This is just a helper method and circular dependencies problem should be considered while using this feature. It is recommended to keep your application definition in a separate module. 
+
+Example can be found in [`/examples/loading_modules`](/kodemore/chocs/examples/loading_modules) directory
