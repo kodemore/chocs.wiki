@@ -11,16 +11,54 @@ Accessing request's contents is similar to reading a file. When `chocs.HttpReque
 ```python
 import chocs
 
+app = chocs.Application()
+
 def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
     contents = request.body.read()
     
     return chocs.HttpResponse(contents)
+
+chocs.serve(app)
 ```
 
 ## Accessing parsed request body
 
-To simplify daily tasks with rest services, `chocs.HttpRequest` provides additional attribute `parsed_body`,
+To simplify daily tasks when working with requests containing specific data, `chocs.HttpRequest` provides additional attribute - `parsed_body`. 
 
+Depending on the HTTP request's content type header parsed body might be an instance of one of the following classes:
+- `chocs.FormHttpMessage` for requests containing form data which content type header is set to `application/x-www-form-urlencoded`
+- `chocs.MultipartHttpMessage` for requests containing files and form data which content type header is set to `multipart/form-data`
+- `chocs.JsonHttpMessage` for requests with json data which content type header is set to `application/json`
+- `chocs.YamlHttpMessage` for request with yaml data which content type header is set to `text/yaml`, `text/x-yaml`, `application/x-yaml`
+
+All of the above objects provide simple dict like interface to access its contents.
+
+### Working with http forms
+
+Having the following http form:
+```html
+<form method="POST" action="/hello">
+  <input type="text" name="first_name" value="John"><br>
+  <input type="text" name="last_name" value="Doe"><br><br>
+  <input type="submit" value="Submit">
+</form> 
+
+```
+
+You can easily read the data with the following code snippet.
+```python
+import chocs
+
+app = chocs.Application()
+
+@app.post("/hello")
+def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
+    form_data = request.parsed_body
+    
+    return chocs.HttpResponse(f"Hello {form_data['first_name']} {form_data['last_name']}")
+
+chocs.serve(app)
+```
 
 # API
 
