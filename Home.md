@@ -17,6 +17,14 @@ It provides an elegant API for writing fault-proof, extensible microservices.
  - HTTP middleware support
  - Fast routing
 
+## Requirements
+
+- Python version 3.7 or better. 
+
+- _Optional `bjoern` package for using `chocs.serve` function._
+
+
+
 ## Installation
 ```
 pip install chocs
