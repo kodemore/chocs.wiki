@@ -124,6 +124,27 @@ def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
 chocs.serve(app)
 ```
 
+## Reading client cookies
+Cookies can be easily accessed by `chocs.HttpRequest.cookies` attribute, which contains dict-like object. The following example shows how client's cookies can be accessed by your application.
+
+```python
+import chocs
+
+http = chocs.Application()
+
+
+@http.get("/cookies")
+def read_cookies(request: chocs.HttpRequest) -> chocs.HttpResponse:
+
+    message = "Hello"
+    if "user_name" in request.cookies:
+        message += f", {str(request.cookies['user_name'])}"
+    message += "!"
+
+    return chocs.HttpResponse(body=message)
+
+chocs.serve(http)
+
 ## Comparing requests objects
 
 Framework also provides interface to compare if two different instances of `chocs.HttpRequest` are equal. This scenario may be useful while running test suits. 
