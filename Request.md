@@ -142,53 +142,53 @@ Two instances of request are equal if:
 
 ## Attributes
 
-**`chocs.Request.method`** : _`chocs.HttpMethod`_
+**`chocs.HttpRequest.method`** : _`chocs.HttpMethod`_
 
 Contains HTTP request's method for this request.
 
 
-**`chocs.Request.path`** : _`str`_
+**`chocs.HttpRequest.path`** : _`str`_
 
 Contains HTTP request's path for this request.
 
 
-**`chocs.Request.query_string`** : _`chocs.HttpQueryString`_
+**`chocs.HttpRequest.query_string`** : _`chocs.HttpQueryString`_
 
 Contains HTTP request's query string stored as dict like object. 
 
 
-**`chocs.Request.path_parameters`** : _`typing.Dict[str, str]`_
+**`chocs.HttpRequest.path_parameters`** : _`typing.Dict[str, str]`_
 
 If route for the requests specifies any parameters like `/user/{user_id}`, those parameters can be accessed through `path_parameters` attribute.
 
 
-**`chocs.Request.route`** : _`chocs.Route`_
+**`chocs.HttpRequest.route`** : _`chocs.Route`_
 
 Contains the route that was matched during processing HTTP request.
 
 
-**`chocs.Request.attributes`** : _`typing.Dict[str, typing.Any]`_
+**`chocs.HttpRequest.attributes`** : _`typing.Dict[str, typing.Any]`_
 
 Contains various attributes assigned by the environment in which `chocs` is running, eg.: `aws_event` or `aws_context` for AWS Lambda environment.
 
 
-**`chocs.Request.headers`** : _`chocs.HttpHeaders`_
+**`chocs.HttpRequest.headers`** : _`chocs.HttpHeaders`_
 
 Contains dict like object which simplifies accessing HTTP request headers. 
 > This attribute is read-only, every-time it is accessed the copy of locally stored headers are returned. Modifying this attribute will not have an effect on actual request object.
 
 
-**`chocs.Request.cookies`** : _`chocs.HttpCookieJar`_
+**`chocs.HttpRequest.cookies`** : _`chocs.HttpCookieJar`_
 
 Contains HTTP request cookies stored as a dict like object. 
 > This attribute is read-only, every-time it is accessed the copy of locally stored cookies are returned. Modifying this attribute will not have an effect on actual request object.
 
-**`chocs.Request.body`** : _`io.BytesIO`_
+**`chocs.HttpRequest.body`** : _`io.BytesIO`_
 
 Contains data sent by client stored as byte object.
 
 
-**`chocs.Request.parsed_body`** : _`chocs.HttpMessage`_
+**`chocs.HttpRequest.parsed_body`** : _`chocs.HttpMessage`_
 
 Contains special interface to simplify working with request data.
 
@@ -201,11 +201,11 @@ Depending on the HTTP request's content type header parsed body might be an inst
 
 ## Methods
 
-**`chocs.Request.as_str()`** : _`str`_
+**`chocs.HttpRequest.as_str()`** : _`str`_
 
 Returns HTTP request's string representation.
 
-**`chocs.Request.as_dict()`** : _`dict`_
+**`chocs.HttpRequest.as_dict()`** : _`dict`_
 
 Returns HTTP request's dict representation if any available
 
