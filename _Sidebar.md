@@ -1,4 +1,8 @@
 ### [Chocs](/kodemore/chocs/wiki/Home)
+- [Features](/kodemore/chocs/wiki/Home#features)
+- [Requirements](/kodemore/chocs/wiki/Home#requirements)
+- [Installation](/kodemore/chocs/wiki/Home#installation)
+- [Quick start](/kodemore/chocs/wiki/Home#quick-start)
 
 ### [Fundamental Concepts](/kodemore/chocs/wiki/Fundamental-concepts)
 - [Application flow](/kodemore/chocs/wiki/Fundamental-concepts#application-flow)
