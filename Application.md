@@ -17,6 +17,8 @@ The above example is the simplest application you can ever create. It does nothi
 
 ## Registering new controller
 
+The following code registers new resource within our application, that is available under `/hello` path and handled by `my_controller` controller.
+
 ```python
 import chocs
 
@@ -27,6 +29,7 @@ def my_controller(request:chocs.HttpRequest) -> chocs.HttpResponse:
     return chocs.HttpResponse("Hello!")
 ```
 
+> Controller is expected to always accept `chocs.HttpRequest` as input and return `chocs.HttpResponse` as output.
 
 ## Grouping controllers
 
