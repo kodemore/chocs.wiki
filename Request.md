@@ -13,6 +13,7 @@ import chocs
 
 app = chocs.Application()
 
+@app.post("/example")
 def handle_request(request:chocs.HttpRequest) -> chocs.HttpResponse:
     contents = request.body.read()
     
