@@ -35,4 +35,4 @@
 
 ### OpenAPI Integration
 
-### Dataclass support
+### Dataclass Support
