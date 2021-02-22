@@ -21,11 +21,11 @@
 - [Registering middleware](/kodemore/chocs/wiki/Application#registering-middleware)
 - [Dynamically loading modules](/kodemore/chocs/wiki/Application#dynamically-loading-modules)
 
-### [WSGI Integration](https://github.com/kodemore/chocs/wiki/WSGI-Integration)
+### [WSGI Integration](kodemore/chocs/wiki/WSGI-Integration)
 - [Running application with build-in bjoern support](/kodemore/chocs/wiki/WSGI-Integration#running-application-with-build-in-bjoern-support)
 - [Running application with WSGI server](/kodemore/chocs/wiki/WSGI-Integration#running-application-with-wsgi-server)
 
-### AWS Serverless Integration
+### [AWS Serverless Integration](kodemore/chocs/wiki/AWS-Serverless-Integration)
 
 ### Azure Functions Integration
 
