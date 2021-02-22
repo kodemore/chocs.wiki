@@ -1,23 +1,46 @@
-`chocs.HttpResponse` class is a part of request-response flow. Controllers must return instance of `chocs.HttpResponse` as an output, only then output is recognised by `chocs.Application` and used to generate real response served to your clients.
+`chocs.HttpResponse` class is a part of request-response flow. Controllers must return instance of `chocs.HttpResponse` as an output, only then output is recognised by `chocs.Application` and used to generate real response to serve it to the client.
 
+## Creating an empty response
+
+```python
+import chocs
+response = chocs.HttpResponse()
+```
+
+## Creating response with body and status code
+
+```python
+import chocs
+import json
+
+response = chocs.HttpResponse("Response body", chocs.HttpStatus.OK)
+
+json_response = chocs.HttpResponse(json.dumps({
+    "name": "John",
+    "last_name": "Doe",
+}))
+```
+
+`chocs.HttpStatus` is another convenience class to make the code easier to read and understand, `int` values, like `200` are also accepted by initialiser but it is recommended to use `chocs.HttpStatus` instead.
+
+Learn more about `chocs.HttpStatus`
 
 ## Working with cookies
+
 ```python
 import chocs
 from datetime import datetime
 
-http = chocs.Application()
+response = chocs.HttpResponse()
+# simple cookie interface 
+response.cookies['simple-cookie'] = "Simple cookie for simple people"
 
-
-@http.get("/cookies")
-def read_cookies(request: chocs.HttpRequest) -> chocs.HttpResponse:
-    response = chocs.HttpResponse(body="Hi! I have baked some cookies for ya!")
-    response.cookies['simple-cookie'] = "Simple cookie for simple people"
-    response.cookies.append(chocs.HttpCookie("advanced-cookie", "This cookie will expire in 2030-01-01", expires=datetime(2030, 1, 1)))
-    return response
-
-chocs.serve(http)
+# complex cookie
+complex_cookie = chocs.HttpCookie("complex-cookie", "This cookie will expire in 2030-01-01", expires=datetime(2030, 1, 1))
+response.cookies.append(complex_cookie)
 ```
+
+`Chocs` support dict-like interface in `chocs.HttpResponse.cookie` attribute which is really convenient for simple cookie usage. When more control is needed it is recommended to rely on `chocs.HttpCookie` class like in the example above.
 
 # API
 
