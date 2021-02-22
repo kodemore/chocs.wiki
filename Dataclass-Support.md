@@ -247,7 +247,7 @@ Same as `dict` but values of a dict are respectively hydrated and extracted to m
 
 ## API
 
-**`chocs.dataclasses.init_dataclass`**(**`value`**: _`dict`_, **`type_name`**: _`Type`_)
+**`chocs.dataclasses.init_dataclass`**(**`value`**: _`dict`_, **`type_name`**: _`Type[T]`_) -> _`T`_
 
 `init_dataclass` function is instantiating dataclass of specified `type_name` and will hydrate the instance 
 with values passed in `value` dictionary. Each of the passed dictionary's keys must correspond to dataclass'
