@@ -56,8 +56,8 @@
 ### OpenAPI Integration
 
 ### [Dataclass Support](/kodemore/chocs/wiki/dataclass-support)
-- [Instantiating simple dataclass](#instantiating-simple-dataclass)
-- [Transforming dataclass back to a dict](#transforming-dataclass-back-to-a-dict)
-- [Instantiating nested dataclasses](#instantiating-nested-dataclasses)
-- [Supported data types](#supported-data-types)
-- [API](#api)
+- [Instantiating simple dataclass](/kodemore/chocs/wiki/dataclass-support#instantiating-simple-dataclass)
+- [Transforming dataclass back to a dict](/kodemore/chocs/wiki/dataclass-support#transforming-dataclass-back-to-a-dict)
+- [Instantiating nested dataclasses](/kodemore/chocs/wiki/dataclass-support#instantiating-nested-dataclasses)
+- [Supported data types](/kodemore/chocs/wiki/dataclass-support#supported-data-types)
+- [API](/kodemore/chocs/wiki/dataclass-support#api)
