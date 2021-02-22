@@ -31,7 +31,11 @@
 
 ### Google Functions Integration
 
-### Routing
+### [Routing](/kodemore/chocs/wiki/routing)
+- [Parametrised routes](/kodemore/chocs/wiki/routing#parametrised-routes)
+- [Wildcard routes](/kodemore/chocs/wiki/routing#wildcard-routes)
+- [Route groups](/kodemore/chocs/wiki/routing#route-groups)
+- [API](/kodemore/chocs/wiki/routing#api)
 
 ### [Request](/kodemore/chocs/wiki/request)
 - [Reading request's body](/kodemore/chocs/wiki/request#reading-requests-body)
