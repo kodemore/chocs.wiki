@@ -1,4 +1,4 @@
-This tutorial will rely on [serverless framework](https://www.serverless.com) and assumes you have the following software installed on your local machine:
+This tutorial relies on [serverless framework](https://www.serverless.com) and assumes you have the following software installed on your local machine:
 
  - node.js and npm
  - python 3.7 or greater
