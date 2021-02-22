@@ -43,6 +43,10 @@
 - [API](/kodemore/chocs/wiki/request#api)
 
 ### [Response](/kodemore/chocs/wiki/response)
+- [Creating an empty response](/kodemore/chocs/wiki/response#creating-an-empty-response)
+- [Creating response with body and status code](/kodemore/chocs/wiki/response#creating-response-with-body-and-status-code)
+- [Working with cookies](/kodemore/chocs/wiki/response#working-with-cookies)
+- [Sending the response](/kodemore/chocs/wiki/response#sending-the-response)
 - [API](/kodemore/chocs/wiki/response#api)
 
 ### Testing
