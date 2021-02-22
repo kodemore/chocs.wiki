@@ -55,4 +55,9 @@
 
 ### OpenAPI Integration
 
-### Dataclass Support
+### [Dataclass Support](/kodemore/chocs/wiki/dataclass-support)
+- [Instantiating simple dataclass](#instantiating-simple-dataclass)
+- [Transforming dataclass back to a dict](#transforming-dataclass-back-to-a-dict)
+- [Instantiating nested dataclasses](#instantiating-nested-dataclasses)
+- [Supported data types](#supported-data-types)
+- [API](#api)
