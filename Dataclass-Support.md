@@ -5,30 +5,108 @@ Library also ensures type integrity and provides simple interface. It is used in
 
 ## Instantiating simple dataclass
 ```python
-import chocs
+from chocs.dataclasses import init_dataclass
+from dataclasses import dataclass
 
+@dataclass
+class Money:
+    currency: str
+    amount: float
 
+some_pounds = init_dataclass({"currency": "GBP", "amount": "10000000.00"}, Money)
 
+assert isinstance(some_pounds.amount, float)
+assert some_pounds.currency == "GBP"
 ```
 
-## API
+This example shows how simply cast your dict to given dataclass and that type are ensured by the `init_dataclass` function.
 
-## `chocs.dataclasses.init_dataclass(value: dict, type_name)`
+## Transforming dataclass back to a dict
+```python
+from chocs.dataclasses import asdict
+from dataclasses import dataclass
 
-`init_dataclass` function is instantiating dataclass of specified `type_name` and will hydrate the instance 
-with values passed in `value` dictionary. Each of the passed dictionary's keys must correspond to dataclass'
-attributes in order to be properly interpreted. 
+@dataclass
+class Money:
+    currency: str
+    amount: float
 
-This function support complex and nested hydration, which means if your dataclass aggregates other dataclasses 
-or defines complex typing, `init_dataclass` function will respect your type annotations and will cast values 
-to match the defined types. 
+some_pounds = Money("GBP", "100.00")
 
-If attributes in your dataclass do not specify the type value will be hydrated in to a newly created instance as is.
+some_pounds_dict = asdict(some_pounds)
 
-## `chocs.dataclasses.asdict(value)`
+assert isinstance(some_pounds_dict, dict)
+assert isinstance(some_pouds_dict["amount"], float)
+```
 
-`asdict` is the opposite of `init_dataclass` function, it takes an instance of dataclass as argument, and
-extracts its members to a dictionary, so the returned data can be stored as json object orn easily serialised to any other format.
+This example also shows that `asdict` function ensures type integrity the same way like `init_dataclass`.
+
+
+## Instantiating nested dataclasses
+
+```python
+from chocs.dataclasses import init_dataclass
+from dataclasses import dataclass
+import enum
+
+class Currency(enum.Enum):
+    GBP = "GBP"
+
+
+@dataclass
+class Money:
+    currency: Currency
+    amount: decimal.Decimal
+
+
+@dataclass
+class Transaction:
+    started: datetime.datetime
+    status: str
+    value: Money
+
+
+@dataclass
+class Transactions:
+    last_transaction: datetime.datetime
+    transactions: List[Transaction]
+
+transactions = init_dataclass(
+    {
+        "last_transaction": "2020-10-01T15:21:31",
+        "transactions": [
+            {
+                "started": "2020-10-01T15:21:31",
+                "status": "approved",
+                "value": {"currency": "GBP", "amount": "10.21",},
+            },
+            {
+                "started": "2020-09-01T12:21:31",
+                "status": "declined",
+                "value": {"currency": "GBP", "amount": "100.00",},
+            },
+            {
+                "started": "2020-09-01T19:12:00",
+                "status": "pending",
+                "value": {"currency": "GBP", "amount": "50.21",},
+            },
+        ],
+    },
+    Transactions,
+)
+
+assert isinstance(transactions, Transactions)
+for transaction in transactions.transactions:
+    assert isinstance(transaction, Transaction)
+    assert isinstance(transaction.value, Money)
+    assert isinstance(transaction.value.currency, Currency)
+
+print(transactions)
+```
+
+As pictured `init_dataclass` function is powerful and used wisely can automate a lot of boilerplate code developer would need to write by himself.
+
+> Dataclass Support Library works with specific types. Type range is quite wide but not every type can be simply transformed back and forth, so make sure you familiarise yourself with supported types
 
 ## Supported data types
 
@@ -164,3 +242,24 @@ Ellipsis operator (`...`) is also supported.
 `typing.TypedDict`
 
 Same as `dict` but values of a dict are respectively hydrated and extracted to match annotated types. 
+
+
+
+## API
+
+**`chocs.dataclasses.init_dataclass`**(**`value`**: _`dict`_, **`type_name`**: _`Type`_)
+
+`init_dataclass` function is instantiating dataclass of specified `type_name` and will hydrate the instance 
+with values passed in `value` dictionary. Each of the passed dictionary's keys must correspond to dataclass'
+attributes in order to be properly interpreted. 
+
+This function support complex and nested hydration, which means if your dataclass aggregates other dataclasses 
+or defines complex typing, `init_dataclass` function will respect your type annotations and will cast values 
+to match the defined types. 
+
+If attributes in your dataclass do not specify the type value will be hydrated in to a newly created instance as is.
+
+**`chocs.dataclasses.asdict`**(**`value`**) -> _`Dict[str, typing.Any]`_
+
+`asdict` is the opposite of `init_dataclass` function, it takes an instance of dataclass as argument, and
+extracts its members to a dictionary, so the returned data can be stored as json object orn easily serialised to any other format.
