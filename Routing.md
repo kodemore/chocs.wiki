@@ -1,3 +1,27 @@
+Chocs is shipped with a built-in routing library. The easiest way to register new route is by utilising `chocs.Application` instance which provides a simple API where each function is a decorator corresponding to an HTTP method.
+
+```python
+import chocs
+
+http = chocs.Application()
+
+
+@http.get("/hello")
+def hello(req: chocs.HttpRequest) -> chocs.HttpResponse:
+    ...
+```
+
+The above example will assign the hello function to handle a `GET /hello` request. 
+
+Available methods:
+- `delete`
+- `get`
+- `head`
+- `options`
+- `patch`
+- `post`
+- `put`
+- `trace`
 
 # Parametrised routes
 
@@ -89,3 +113,4 @@ if __name__ == '__main__':
 The above example shows how to run two different modules, which support their own routes
 on two different ports in the one process.
 
+# API
