@@ -23,7 +23,7 @@ json_response = chocs.HttpResponse(json.dumps({
 
 `chocs.HttpStatus` is another convenience class to make the code easier to read and understand, `int` values, like `200` are also accepted by initialiser but it is recommended to use `chocs.HttpStatus` instead.
 
-Learn more about `chocs.HttpStatus`
+Learn more about [`chocs.HttpStatus`](/kodemore/chocs/blob/master/chocs/http_status.py#L4)
 
 ## Working with cookies
 
@@ -41,6 +41,23 @@ response.cookies.append(complex_cookie)
 ```
 
 `Chocs` support dict-like interface in `chocs.HttpResponse.cookie` attribute which is really convenient for simple cookie usage. When more control is needed it is recommended to rely on `chocs.HttpCookie` class like in the example above.
+
+## Sending the response
+
+```python
+import chocs
+
+app = chocs.Application()
+
+
+@app.get("/example")
+def hello(request: chocs.HttpRequest) -> chocs.HttpResponse:
+    response = chocs.HttpResponse("Response body", chocs.HttpStatus.OK)
+
+    return response
+
+chocs.serve(app)
+```
 
 # API
 
