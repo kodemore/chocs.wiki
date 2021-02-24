@@ -136,5 +136,3 @@ if __name__ == '__main__':
 
 The above example shows how to run two different modules, which support their own routes
 on two different ports in the one process.
-
-# API
