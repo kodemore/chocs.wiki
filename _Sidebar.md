@@ -53,6 +53,9 @@
 - [API](/kodemore/chocs/wiki/response#api)
 
 ### [Middleware](/kodemore/chocs/wiki/middleware)
+- [Defining and registering middleware function](/kodemore/chocs/wiki/middleware#defining-and-registering-middleware-function)
+- [Defining and registering middleware class](/kodemore/chocs/wiki/middleware#defining-and-registering-middleware-class)
+
 
 ### OpenAPI Integration
 
