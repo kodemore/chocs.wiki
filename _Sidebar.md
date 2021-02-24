@@ -35,7 +35,6 @@
 - [Parametrised routes](/kodemore/chocs/wiki/routing#parametrised-routes)
 - [Wildcard routes](/kodemore/chocs/wiki/routing#wildcard-routes)
 - [Route groups](/kodemore/chocs/wiki/routing#route-groups)
-- [API](/kodemore/chocs/wiki/routing#api)
 
 ### [Request](/kodemore/chocs/wiki/request)
 - [Reading request's body](/kodemore/chocs/wiki/request#reading-requests-body)
@@ -53,9 +52,7 @@
 - [Sending the response](/kodemore/chocs/wiki/response#sending-the-response)
 - [API](/kodemore/chocs/wiki/response#api)
 
-### Testing
-
-### Middleware
+### [Middleware](/kodemore/chocs/wiki/middleware)
 
 ### OpenAPI Integration
 
@@ -65,3 +62,5 @@
 - [Instantiating nested dataclasses](/kodemore/chocs/wiki/dataclass-support#instantiating-nested-dataclasses)
 - [Supported data types](/kodemore/chocs/wiki/dataclass-support#supported-data-types)
 - [API](/kodemore/chocs/wiki/dataclass-support#api)
+
+### Testing
