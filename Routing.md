@@ -43,7 +43,7 @@ First we initialise new application and store it in `http` variable. Application
 Those methods accept an argument which is called a route. Route is a pattern which application will use to identify corresponding controller. The decorated function is your controller. A Controller should always accept `chocs.HttpRequest` parameter and return `chocs.HttpResponse` object. 
 
 
-# Parametrising routes
+# Parametrised routes
 
 Routes can contain parameterised parts. Parameters must be enclosed within `{` and `}`. A path parameter captures the value from a path segment and can be retrieved from the request object.
 
