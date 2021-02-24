@@ -1,19 +1,36 @@
-Chocs is shipped with a built-in routing library. The easiest way to register new route is by utilising `chocs.Application` instance which provides a simple API where each function is a decorator corresponding to an HTTP method.
+Routing is `chocs`' component in charge of translating each incoming HTTP request to a controller. 
+Every HTTP request has a URL. A URL identifies a resource. The following "diagram" describes different parts of a URL:
+
+```
+    GET http://www.example.org:8080/pets/categories?order_by=creation_date&order=asc
+    \_/ \__/   \_____________/ \__/\     \_______// \______________________________/
+     |   |           |          |   \_____segment/               |
+  method |         host       port       |                  query string
+       scheme                          path
+```
+
+When chocs receives requests when the scheme is http (or https) and the host refers to a machine where the application is running. Therefore application cares about `method`, `path` and the `query_string`. Those attributes are available in the request object passed to your controller. Before a controller is called, `method` and `path` parts are used by router. Router, which contains list of registered routes and corresponding controllers starts translating a request to a controller. The process is called `routing. 
+
+
+> Component responsible for routing is called `router`, and chocs implementation can be found in `chocs.HttpRouter` class. 
+
+
+# Registering a route
 
 ```python
 import chocs
 
 http = chocs.Application()
 
-
 @http.get("/hello")
 def hello(req: chocs.HttpRequest) -> chocs.HttpResponse:
     ...
 ```
 
-The above example will assign the hello function to handle a `GET /hello` request. 
+The above example will register `hello` function to handle a `GET /hello` request. 
 
-Available methods:
+First we initialise new application and store it in `http` variable. Application class defines decorator methods, all decorator method's name corresponds to a different http verb. The following list contains supported methods by chocs library:
+
 - `delete`
 - `get`
 - `head`
@@ -23,18 +40,21 @@ Available methods:
 - `put`
 - `trace`
 
-# Parametrised routes
+Those methods accept an argument which is called a route. Route is a pattern which application will use to identify corresponding controller. The decorated function is your controller. A Controller should always accept `chocs.HttpRequest` parameter and return `chocs.HttpResponse` object. 
 
-Routes can contain parameterised parts. Parameters must be enclosed within `{` and `}`.
+
+# Parametrising routes
+
+Routes can contain parameterised parts. Parameters must be enclosed within `{` and `}`. A path parameter captures the value from a path segment and can be retrieved from the request object.
 
 ```python
-from chocs import Application
+import chocs
 
 http = Application()
 
 
 @http.get("/pet/{id}")
-def hello():
+def hello(request: chocs.Http):
     ...
 ```
 Will match the following URIs:
