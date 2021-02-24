@@ -10,7 +10,13 @@ Client performs a HTTP request to your application, this request is handled by t
 
 ## Application 
 
+Application is a core part of chocs. It takes care of interpreting and transformig requests, passing requests' path to router and executing middleware and controllers. `chocs.Application` class also provides simple interface to register controllers and assign route patterns to them, so when request is made it can be routed to corresponding controller.
+
 ## Request
+There are two concepts of requests:
+- native request (those request varies depending on the environment in which application runs)
+- internal request (instance of `chocs.HttpRequest` provides abstraction for native http requests)
+
 
 ## Response
 
