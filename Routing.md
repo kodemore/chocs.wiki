@@ -15,7 +15,7 @@ When chocs receives requests when the scheme is http (or https) and the host ref
 > Component responsible for routing is called `router`, and chocs implementation can be found in `chocs.HttpRouter` class. 
 
 
-# Registering a route
+## Registering a route
 
 ```python
 import chocs
@@ -43,7 +43,7 @@ First we initialise new application and store it in `http` variable. Application
 Those methods accept an argument which is called a route. Route is a pattern which application will use to identify corresponding controller. The decorated function is your controller. A Controller should always accept `chocs.HttpRequest` parameter and return `chocs.HttpResponse` object. 
 
 
-# Parametrised routes
+## Parametrised routes
 
 Routes can contain parameterised parts. Parameters must be enclosed within `{` and `}`. A path parameter captures the value from a path segment and can be retrieved from the request object.
 
@@ -65,7 +65,7 @@ The above application will handle the following requests:
  - `GET /pet/abc1` (`pet_id` will be `abc1` in the current scenario)
 
  
-# Wildcard routes
+## Wildcard routes
 
 A route pattern may contain at the end a special 'match-all' token, the asterisk (*). This token allows for any remaining request's path to be matched, regardless of its contents or length.
 
@@ -89,7 +89,7 @@ The above application will handle the following requests:
 - `/pet/can/go/like/that/forever`
 
 
-# Route groups
+## Route groups
 
 Chocs supports route groups. Route groups is implemented through [context lib interface](https://docs.python.org/3/library/contextlib.html).
 If you need to split your application in smaller chunks with standalone req/res handlers this feature may come in very handy:
