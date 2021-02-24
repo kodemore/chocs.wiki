@@ -54,41 +54,45 @@ http = Application()
 
 
 @http.get("/pet/{id}")
-def hello(request: chocs.Http):
+def get_pet(request: chocs.HttpRequest) -> chocs.HttpResponse:
+    pet_id = request.path_parameters.get("id")
     ...
 ```
-Will match the following URIs:
- - `/pet/1`
- - `/pet/abc`
- - `/pet/abc1`
+
+The above application will handle the following requests:
+ - `GET /pet/1` (`pet_id` will be `1` in the current scenario)
+ - `GET /pet/abc` (`pet_id` will be `abc` in the current scenario)
+ - `GET /pet/abc1` (`pet_id` will be `abc1` in the current scenario)
+
  
 # Wildcard routes
 
-Asterisks (`*`) can be used in the route's pattern to match any possible combination. Keep in mind that routes which 
-_do not_ contain wildcards are prioritised over routes with wildcards.
+A route pattern may contain at the end a special 'match-all' token, the asterisk (*). This token allows for any remaining request's path to be matched, regardless of its contents or length.
+
+> Keep in mind that routes which _do not_ contain wildcards are prioritised over routes with wildcards.
 
 ```python
-from chocs import Application
+import chocs
 
-http = Application()
+http = chocs.Application()
 
-
-@http.get("/pet/*", id)
-def hello():
+@http.get("/pet/*")
+def get_pet(request: chocs.HttpRequest) -> chocs.HttpResponse:
     ...
 ```
 
-The above example will match following URIs:
+The above application will handle the following requests:
 - `/pet/a`
 - `/pet/a/b/c`
-- `/pet/12jd/fds`
+- `/pet/1`
+- `/pet/1/2/3`
+- `/pet/can/go/like/that/forever`
 
 
 # Route groups
 
 Chocs supports route groups. Route groups is implemented through [context lib interface](https://docs.python.org/3/library/contextlib.html).
-If you need to split your application in smaller chunks with standalone req/res handlers consider the
-following example:
+If you need to split your application in smaller chunks with standalone req/res handlers this feature may come in very handy:
 
 ```python
 from threading import Thread
