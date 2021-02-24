@@ -57,7 +57,7 @@
 - [Defining and registering middleware class](/kodemore/chocs/wiki/middleware#defining-and-registering-middleware-class)
 
 
-### OpenAPI Integration
+### [OpenAPI Integration](/kodemore/chocs/wiki/OpenAPI-Integration)
 
 ### [Dataclass Support](/kodemore/chocs/wiki/dataclass-support)
 - [Instantiating simple dataclass](/kodemore/chocs/wiki/dataclass-support#instantiating-simple-dataclass)
