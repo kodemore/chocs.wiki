@@ -50,6 +50,28 @@ import chocs
 import json
 from typing import Callable
 
+class HandleErrorsMiddleware(chocs.middleware.Middleware):
+  def __init__(self, response_code: int = 500):
+    self.response_code = response_code
+  def handle(self, request: chocs.HttpRequest, next: chocs.middleware.MiddlewareHandler) -> chocs.HttpResponse:
+    try:
+      return next(request)
+    except Exception as error: 
+      json_response = {
+        "code": error.code,
+        "message": str(error),
+      }
+      # Response will use response_code variable to set status code's value
+      return chocs.HttpResponse(json.dumps(json_response), status=self.response_code, headers={"content-type": "application/json"})
 
+# below code is registering middleware
+app = chocs.Application(HandleErrorsMiddleware(501))
 
+@app.get("/hello")
+def say_hello(request: chocs.HttpRequest) -> chocs.HttpResponse:
+  raise NotImplemented()
+
+chocs.serve(app)
 ```
+
+In the above example `chocs.middleware.Middleware` abstract class is being used to extend our middleware. Another difference that can be observed between middleware as function and middleware as a class is the `next` parameter definition. In the middleware as a class approach we have to match the interface of `chocs.middelware.Middleware` abstract class, but in both scenarios it is the same `Callable` object.
