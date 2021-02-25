@@ -1,4 +1,4 @@
-Routing is `chocs`' component in charge of translating each incoming HTTP request to a controller. 
+Routing is `chocs`' component responsible for routing each incoming HTTP request to a controller. 
 Every HTTP request has a URL. A URL identifies a resource. The following "diagram" describes different parts of a URL:
 
 ```
