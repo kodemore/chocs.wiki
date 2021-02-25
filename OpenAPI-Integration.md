@@ -96,3 +96,12 @@ chocs.serve(app)
 ```
 
 `create_pet` controller will be only invoked if request contains valid body. Pet's data can be accessed through `request.parsed_body` which is a dict-like object.
+
+## Json schema support
+
+Chocs uses JSON Schema to validate your open api definitions. This means you can use every feature described on the [understanding json schema](https://json-schema.org/understanding-json-schema/reference/index.html) webpage. The webpage is a great resource full of examples and detailed descriptions around JSON Schema. 
+
+> The only unsupported feature for now is [schema dependencies](https://json-schema.org/understanding-json-schema/reference/object.html#schema-dependencies). If you feel you need this feature, please feel free to raise feature request in the issues section or create PR by yourself.
+
+
+
