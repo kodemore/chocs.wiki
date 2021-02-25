@@ -36,9 +36,12 @@ More about response and its usage is available [here](/kodemore/chocs/wiki/respo
 
 ## Routing
 
-Routing is chocs' component responsible for routing each incoming HTTP request to a controller. 
+Routing is chocs' component responsible for routing each incoming HTTP request to a handler. An application exposes routes for each resource it manages. A route is a pattern that matches the path of a request. When a request's path matches a route, the associated handler is invoked to handle the request. Routes are like paths but have additional syntax, like `/users/{id}`. The `{id}` is called route's parameter and matches any value in the given path segment. 
+
+More about routing and its usage is available [here](/kodemore/chocs/wiki/routing).
 
 ## Controller
+Controllers are `callables` that handle requests. A controller performs operations on a resource or resource collection, and always sends a response. Controllers fulfill requests by returning the state of a resource or by changing the state of a resource.
 
 ## Middleware
 
