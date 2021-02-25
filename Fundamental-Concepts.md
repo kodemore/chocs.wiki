@@ -49,4 +49,4 @@ More about registering a controller is available [here](/kodemore/chocs/wiki/app
 
 Middleware are functions or classes that have access to the request object before controllers. Middleware are great way of extending and/or changing other middleware or application behaviour.
 
-More about middleware and its usage is available here(/kodemore/chocs/wiki/middleware).
+More about middleware and its usage is available [here](/kodemore/chocs/wiki/middleware).
