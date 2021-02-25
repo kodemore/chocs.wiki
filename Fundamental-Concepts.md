@@ -34,7 +34,9 @@ There are two types of response from the framework perspective:
 
 More about response and its usage is available [here](/kodemore/chocs/wiki/response).
 
-## Routing 
+## Routing
+
+Routing is chocs' component responsible for routing each incoming HTTP request to a controller. 
 
 ## Controller
 
