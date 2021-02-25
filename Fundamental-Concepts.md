@@ -13,10 +13,13 @@ Client performs a HTTP request to your application, this request is handled by t
 Application is a core part of chocs. It takes care of interpreting and transformig requests, passing requests' path to router and executing middleware and controllers. `chocs.Application` class also provides simple interface to register controllers and assign route patterns to them, so when request is made it can be routed to corresponding controller.
 
 ## Request
-There are two concepts of requests:
-- native request (those request varies depending on the environment in which application runs)
-- internal request (instance of `chocs.HttpRequest` provides abstraction for native http requests)
+There are two types of request:
+- *native request* this type of request varies depending on the environment in which application runs (aws, wsgi, etc..), and is hidden from usage
+- *internal request* which is an instance of `chocs.HttpRequest` and provides abstraction for native http requests
 
+Chocs task is to understand native request and transform it into an instance of `chocs.HttpRequest`, this transformation happens automatically.
+
+More about request and its usage is available [here](/kodemore/chocs/wiki/request).
 
 ## Response
 
