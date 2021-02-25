@@ -14,7 +14,7 @@ Application is a core part of chocs. It takes care of interpreting and transform
 
 ## Request
 
-Request is an information for application which resource client is asking for and how the resource should be obtained.
+Http request is an information about action that client is performing using http protocol.
 
 There are two types of request from the framework perspective:
 - **native request** this type of request varies depending on the environment in which application runs (aws, wsgi, etc..), and is hidden from usage
@@ -26,7 +26,7 @@ More about request and its usage is available [here](/kodemore/chocs/wiki/reques
 
 ## Response
 
-Response is a reaction for the client's request. It should contain the resource which the client asked for.
+Response may be an information about a resource, a resource itself or a result of a performed action that client asked for.
 
 There are two types of response from the framework perspective:
 - **native response** this type of respose varies depending on the environment in which application runs (aws, wsgi, etc..), and is hidden from usage
@@ -42,6 +42,8 @@ More about routing and its usage is available [here](/kodemore/chocs/wiki/routin
 
 ## Controller
 Controllers are `callables` that handle requests. A controller performs operations on a resource or resource collection, and always sends a response. Controllers fulfill requests by returning the state of a resource or by changing the state of a resource.
+
+More about registering a controller is available [here](/kodemore/chocs/wiki/application)
 
 ## Middleware
 
