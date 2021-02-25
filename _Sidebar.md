@@ -28,8 +28,10 @@
 ### [AWS Serverless Integration](/kodemore/chocs/wiki/AWS-Serverless-Integration)
 
 ### Azure Functions Integration
+TBA
 
 ### Google Functions Integration
+TBA
 
 ### [Routing](/kodemore/chocs/wiki/routing)
 - [Parametrised routes](/kodemore/chocs/wiki/routing#parametrised-routes)
