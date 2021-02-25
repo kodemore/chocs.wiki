@@ -21,12 +21,12 @@ from os import path
 openapi_filename = path.join(path.dirname(__file__), "/openapi.yml")
 
 # instantiating application and passing open api middleware
-app = Application(OpenApiMiddleware(openapi_filename, validate_body=True, validate_query=True))
+app = chocs.Application(OpenApiMiddleware(openapi_filename, validate_body=True, validate_query=True))
 
 # the registered route must correspond to open api route within `path` section.
 # if request body is invalid the registered controller will not be invoked
-@app.post("/pets") #
-def create_pet(request: HttpRequest) -> HttpResponse:
+@app.post("/pets")
+def create_pet(request: chocs.HttpRequest) -> chocs.HttpResponse:
   ...
   return HttpResponse(status=200)
 ```
@@ -81,5 +81,18 @@ components:
 
 `app.py`
 ```python
+import chocs
+from os import path
 
+openapi_filename = path.join(path.dirname(__file__), "/openapi.yml")
+app = chocs.Application(OpenApiMiddleware(openapi_filename, validate_body=True))
+
+@app.post("/pets")
+def create_pet(request: chocs.HttpRequest) -> chocs.HttpResponse:
+  pet = request.parsed_body # here we will get valid pet
+  return HttpResponse(status=200)
+
+chocs.serve(app)
 ```
+
+`create_pet` controller will be only invoked if request contains valid body. Pet's data can be accessed through `request.parsed_body` which is a dict-like object.
