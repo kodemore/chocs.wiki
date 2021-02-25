@@ -7,6 +7,7 @@ Open api integration can be used to:
 - validate request's path parameters
 - validate request's headers
 - validate request's query parameters
+- json references
 
 ## Using your OpenAPI file
 
@@ -32,3 +33,53 @@ def create_pet(request: HttpRequest) -> HttpResponse:
 Complete integration example can be [found here](./examples/input_validation_with_open_api/openapi.yml)
 
 > Keep in mind registered route has to match 1:1 the specified route inside `paths` section inside your OpenApi documentation
+
+## Validating request body
+
+Below is very simple schema to validate request body of a `POST /pet` request. Request body is required, should be valid json request and contain the following properties:
+- name (string)
+- tags (array of string)
+- id (optional string)
+
+`openapi.yml`
+```yaml
+openapi: "3.0.0"
+info:
+  version: "1.0.0"
+  title: "Pet Store"
+paths:
+  /pets:
+    post:
+      description: Creates a new Pet
+      requestBody:
+        description: Pet
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Pet"
+      responses:
+        200:
+          description: "Success"
+components:
+  schemas:
+    Pet:
+      type: object
+      required:
+        - name
+        - tag
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        tag:
+          type: array
+          items:
+            type: string
+```
+
+`app.py`
+```python
+
+```
