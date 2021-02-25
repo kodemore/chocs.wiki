@@ -58,6 +58,9 @@
 
 
 ### [OpenAPI Integration](/kodemore/chocs/wiki/OpenAPI-Integration)
+- [Features](/kodemore/chocs/wiki/OpenAPI-Integration#features)
+- [Using your OpenAPI file](/kodemore/chocs/wiki/OpenAPI-Integration#using-your-openapi-file)
+- [Validating request body](/kodemore/chocs/wiki/OpenAPI-Integration#validating-request-body)
 
 ### [Dataclass Support](/kodemore/chocs/wiki/dataclass-support)
 - [Instantiating simple dataclass](/kodemore/chocs/wiki/dataclass-support#instantiating-simple-dataclass)
