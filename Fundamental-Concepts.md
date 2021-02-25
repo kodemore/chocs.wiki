@@ -41,9 +41,9 @@ Routing is chocs' component responsible for routing each incoming HTTP request t
 More about routing and its usage is available [here](/kodemore/chocs/wiki/routing).
 
 ## Controller
-Controllers are `callables` that handle requests. A controller performs operations on a resource or resource collection, and always sends a response. Controllers fulfill requests by returning the state of a resource or by changing the state of a resource.
+Controllers are `callables` that handle requests. Controllers fulfill requests by returning the state of a resource, changing the state of a resource or creating new resource.
 
-More about registering a controller is available [here](/kodemore/chocs/wiki/application)
+More about registering a controller is available [here](/kodemore/chocs/wiki/application#registering-a-controller).
 
 ## Middleware
 
