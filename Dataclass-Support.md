@@ -108,6 +108,83 @@ As pictured `init_dataclass` function is powerful and used wisely can automate a
 
 > Dataclass Support Library works with specific types. Type range is quite wide but not every type can be simply transformed back and forth, so make sure you familiarise yourself with supported types
 
+## Using default values
+
+```python
+from dataclasses import dataclass, field
+from typing import List
+from chocs.dataclasses import init_dataclass
+
+
+@dataclass
+class Pet:
+    name: str
+    tags: List[str] = field(default_factory=lambda: ["pet"])
+
+
+boo = init_dataclass({"name": "Boo"}, Pet)
+
+assert isinstance(boo, Pet)
+assert boo.tags == ['pet']
+```
+
+In the above example `tags` attribute was not available in the dict object, so default value set in dataclass is being used instead.
+
+> Please note `dataclasses` module does not allow mutable values in `default` argument of the `field` function, so this example is using `default_factory` instead. More details about dataclasses' `default` and `default_factory` arguments are available in the [python's documentation](https://docs.python.org/3/library/dataclasses.html#dataclasses.field).
+
+## Hiding fields from hydration/deserialisation
+
+There might be scenarios where not all dataclass' fields should be hydrated. In this scenario use built-in python's `dataclasses` module `field` function, like in the example below:
+
+```python
+from chocs.dataclasses import init_dataclass
+from dataclasses import dataclass, field
+from typing import List
+
+
+@dataclass
+class Pet:
+    name: str
+    tags: List[str]
+    tags_length: int = field(init=False)
+
+    def __post_init__(self):
+        self.tags_length = len(self.tags)
+
+
+boo = init_dataclass({"name": "Boo", "tags": ["hamster", "boo"], "tags_length": 0}, Pet)
+
+assert isinstance(boo, Pet)
+assert boo.tags_length == 2
+```
+
+In the above example length of the `tags` attribute is recalculated everytime we initialise the class and hydrating it might be superfluous.
+
+
+## Hiding fields from extraction/serialisation
+
+To hide attributes of dataclass from being extracted into dict simply use `field` function with `repr` attribute set to `False`
+```
+from dataclasses import dataclass, field
+from typing import List
+
+from chocs.dataclasses import asdict
+
+
+@dataclass
+class Pet:
+    name: str
+    tags: List[str] = field(repr=False)
+
+
+boo = Pet(name="Boo", tags=["pet", "hamster", "powerful!"])
+
+boo_dict = asdict(boo)
+
+assert "tags" not in boo_dict
+```
+
+
 ## Supported data types
 
 `bool`
