@@ -238,6 +238,58 @@ In the above example there are three definitions of dataclasses: `Pet`, `Animal`
 
 `init_dataclass` function understands that passed type is a generic type, and can handle it as suspected. 
 
+Hydration of dataclass inheriting from another generic dataclasses is also supported, only if that dataclass specifies the parameters:
+
+```python
+from dataclasses import dataclass
+from typing import Generic, List, TypeVar
+from chocs.dataclasses import init_dataclass
+
+T = TypeVar("T")
+
+@dataclass
+class Pet:
+    name: str
+
+@dataclass
+class Animal:
+    name: str
+
+@dataclass
+class CustomList(Generic[T]):
+    list: List[T]
+
+@dataclass
+class ExtendedGenericList(CustomList, Generic[T]):
+    ...
+
+@dataclass
+class ExtendedList(CustomList[Pet])
+    ...
+
+# this will work
+pet_list = init_dataclass(
+    {"list": [
+        {"name": "Boo"},
+        {"name": "Bobek"},
+    ]},
+    ExtendedGenericList[Pet]
+)
+
+# this will fail
+failed_pet_list = init_dataclass(
+    {"list": [
+        {"name": "Boo"},
+        {"name": "Bobek"},
+    ]},
+    ExtendedList
+)
+```
+
+In the above example `ExtendedList` will fail during initialisation, the reason for that is information required to parametrise this class and probably its subclasses or any other classes aggregated by this class is lost. For now this behaviour is not supported for autohydration mode. 
+
+`ExtendedGenericList[Pet]` will work as expected.
+
 
 ## Supported data types
 
