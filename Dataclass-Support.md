@@ -184,6 +184,60 @@ boo_dict = asdict(boo)
 assert "tags" not in boo_dict
 ```
 
+## Working with `Generic` types
+
+`Chocs` support most of python's generic types like; `typing.List`, `typing.Tuple`, `typing.Dict`, etc. Support is also provided for generic types defined by user (to some extend).
+
+```python
+from dataclasses import dataclass
+from typing import Generic, List, TypeVar
+from chocs.dataclasses import init_dataclass
+
+T = TypeVar("T")
+
+@dataclass
+class Pet:
+    name: str
+
+@dataclass
+class Animal:
+    name: str
+
+@dataclass
+class CustomList(Generic[T]):
+    list: List[T]
+
+
+pet_list = init_dataclass(
+    {"list": [
+        {"name": "Boo"},
+        {"name": "Bobek"},
+    ]},
+    CustomList[Pet]
+)
+
+assert isinstance(pet_list, CustomList)
+for pet in pet_list.list:
+    assert isinstance(pet, Pet)
+
+
+animal_list = init_dataclass(
+    {"list": [
+        {"name": "Boo"},
+        {"name": "Bobek"},
+    ]},
+    CustomList[Animal]
+)
+
+assert isinstance(pet_list, CustomList)
+for animal in animal_list.list:
+    assert isinstance(animal, Animal)
+```
+
+In the above example there are three definitions of dataclasses: `Pet`, `Animal` and `CustomList`. `Pet` and `Animal` are just ordinary dataclasses but `CustomList` is a generic class, parametrised with `T` parameter. This means we can have subtypes, like: `CustomList[Pet]`, `CustomList[Animal]` or even `CustomList[Dict]`.
+
+`init_dataclass` function understands that passed type is a generic type, and can handle it as suspected. 
+
 
 ## Supported data types
 
