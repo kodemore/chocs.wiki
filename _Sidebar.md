@@ -72,6 +72,7 @@ TBA
 - [Using default values](/kodemore/chocs/wiki/dataclass-support#using-default-values)
 - [Hiding fields from hydration/deserialisation](/kodemore/chocs/wiki/dataclass-support#hiding-fields-from-hydrationdeserialisation)
 - [Hiding fields from extraction/serialisation](/kodemore/chocs/wiki/dataclass-support#hiding-fields-from-extractionserialisation)
+- [Working with `Generic` types](/kodemore/chocs/wiki/dataclass-support#working-with-generic-types)
 - [Supported data types](/kodemore/chocs/wiki/dataclass-support#supported-data-types)
 - [API](/kodemore/chocs/wiki/dataclass-support#api)
 
