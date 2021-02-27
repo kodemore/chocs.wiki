@@ -69,6 +69,9 @@ TBA
 - [Instantiating simple dataclass](/kodemore/chocs/wiki/dataclass-support#instantiating-simple-dataclass)
 - [Transforming dataclass back to a dict](/kodemore/chocs/wiki/dataclass-support#transforming-dataclass-back-to-a-dict)
 - [Instantiating nested dataclasses](/kodemore/chocs/wiki/dataclass-support#instantiating-nested-dataclasses)
+- [Using default values](/kodemore/chocs/wiki/dataclass-support#using-default-values)
+- [Hiding fields from hydration/deserialisation](/kodemore/chocs/wiki/dataclass-support#hiding-fields-from-hydrationdeserialisation)
+- [Hiding fields from extraction/serialisation](/kodemore/chocs/wiki/dataclass-support#hiding-fields-from-extractionserialisation)
 - [Supported data types](/kodemore/chocs/wiki/dataclass-support#supported-data-types)
 - [API](/kodemore/chocs/wiki/dataclass-support#api)
 
