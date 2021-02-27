@@ -58,6 +58,8 @@ TBA
 - [Defining and registering middleware function](/kodemore/chocs/wiki/middleware#defining-and-registering-middleware-function)
 - [Defining and registering middleware class](/kodemore/chocs/wiki/middleware#defining-and-registering-middleware-class)
 
+### [Parsed body middleware](/kodemore/chocs/wiki/parsed-body-middleware)
+
 
 ### [OpenAPI Integration](/kodemore/chocs/wiki/OpenAPI-Integration)
 - [Features](/kodemore/chocs/wiki/OpenAPI-Integration#features)
