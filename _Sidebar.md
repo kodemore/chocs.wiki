@@ -76,4 +76,5 @@ TBA
 - [Supported data types](/kodemore/chocs/wiki/dataclass-support#supported-data-types)
 - [API](/kodemore/chocs/wiki/dataclass-support#api)
 
-### Testing
+### [Test Client](/kodemore/chocs/wiki/test-client)
+- [Example request to an endpoint](/kodemore/chocs/wiki/test-client#example-request-to-an-endpoint)
