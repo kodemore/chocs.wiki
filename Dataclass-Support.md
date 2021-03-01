@@ -164,7 +164,8 @@ In the above example length of the `tags` attribute is recalculated everytime we
 ## Hiding fields from extraction/serialisation
 
 To hide attributes of dataclass from being extracted into dict simply use `field` function with `repr` attribute set to `False`
-```
+
+```python
 from dataclasses import dataclass, field
 from typing import List
 
