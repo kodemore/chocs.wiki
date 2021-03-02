@@ -1,3 +1,5 @@
+Parsed body middleware helps converting json/yaml data that comes with request into any dataclass. Please consider the following example:
+
 
 ```python
 from chocs.middleware import ParsedBodyMiddleware
@@ -14,14 +16,16 @@ class Pet:
     id: str
     name: str
 
-@app.post("/pets", parsed_body=Pet) # you can also override default strict mode
+@app.post("/pets", parsed_body=Pet, strict=True) # you can also override default strict mode inside the route
 def create_pet(request: HttpRequest) -> HttpResponse:
     pet: Pet = request.parsed_body
     assert isinstance(pet, Pet)
     return HttpResponse(json.dumps(asdict(pet)))
 ```
 
-### Strict mode
+In the above example we can see that `request.parsed_body` is no longer carrying `chocs.JsonHttpMessage` instead it was transformed into dataclass hinted inside the route definition (`Pet`).
+
+## Strict mode
 
 Strict mode is using initialiser defined in dataclass. Which means the request data
 is simply unpacked and passed to your dataclass, so you have to manually transform 
@@ -63,7 +67,7 @@ def create_pet(request: HttpRequest) -> HttpResponse:
 
 ```
 
-### Non-strict mode, aka: auto hydration
+## Non-strict mode, aka: auto hydration
 
 In non-strict mode `chocs` takes care of instantiating and hydrating your dataclasses. Complex and deeply
 nested structures are supported as long as used types are supported by `chocs` hydration mechanism.
