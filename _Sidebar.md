@@ -60,6 +60,8 @@ TBA
 
 ### [Parsed body middleware](/kodemore/chocs/wiki/parsed-body-middleware)
 
+- [Strict mode](/kodemore/chocs/wiki/parsed-body-middleware#strict-mode)
+- [Non-strict mode](/kodemore/chocs/wiki/parsed-body-middleware#non-strict-mode-aka-auto-hydration)
 
 ### [OpenAPI Integration](/kodemore/chocs/wiki/OpenAPI-Integration)
 - [Features](/kodemore/chocs/wiki/OpenAPI-Integration#features)
