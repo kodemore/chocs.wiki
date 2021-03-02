@@ -71,6 +71,6 @@ def create_pet(request: HttpRequest) -> HttpResponse:
 
 In non-strict mode `chocs` takes care of instantiating and hydrating your dataclasses. Complex and deeply
 nested structures are supported as long as used types are supported by `chocs` hydration mechanism.
-List of supported types can be found in [dataclass support library]()
+List of supported types can be found in [dataclass support library](/kodemore/chocs/wiki/dataclass-support#supported-data-types)
 
 > Note: __post_init__ method is also called as a part of hydration process.
