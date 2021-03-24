@@ -14,6 +14,7 @@ It provides an elegant API for writing fault-proof, extensible microservices.
  - Graceful error handling
  - HTTP middleware support
  - Fast routing
+ - CLI tool to support your daily tasks
 
 ## Requirements
 
