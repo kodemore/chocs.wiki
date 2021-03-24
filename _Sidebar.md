@@ -80,5 +80,8 @@ TBA
 - [Supported data types](/kodemore/chocs/wiki/dataclass-support#supported-data-types)
 - [API](/kodemore/chocs/wiki/dataclass-support#api)
 
+### [CLI Tool](/kodemore/chocs/wiki/cli-tool)
+- [Generating dataclasses from `openapi.yml` file](/kodemore/chocs/wiki/cli-tool#generating-dataclasses-from-openapiyml-file)
+
 ### [Test Client](/kodemore/chocs/wiki/test-client)
 - [Example request to an endpoint](/kodemore/chocs/wiki/test-client#example-request-to-an-endpoint)
