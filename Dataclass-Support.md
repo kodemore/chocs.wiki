@@ -428,8 +428,14 @@ Ellipsis operator (`...`) is also supported.
 Same as `dict` but values of a dict are respectively hydrated and extracted to match annotated types. 
 
 
-`typing.Generic`
+`typing.Generic
+
 Only parametrised generic classes are supported, dataclasses that extends other Generic classes without parametrisation will fail.
+
+
+`typing.Union`
+
+Limited support for Unions.
 
 
 ## API
