@@ -63,7 +63,7 @@ TBA
 - [Strict mode](/kodemore/chocs/wiki/parsed-body-middleware#strict-mode)
 - [Non-strict mode](/kodemore/chocs/wiki/parsed-body-middleware#non-strict-mode-aka-auto-hydration)
 
-### [OpenAPI Integration](/kodemore/chocs/wiki/OpenAPI-Integration)
+### [OpenAPI and Request validation](/kodemore/chocs/wiki/OpenAPI-Integration)
 - [Features](/kodemore/chocs/wiki/OpenAPI-Integration#features)
 - [Using your OpenAPI file](/kodemore/chocs/wiki/OpenAPI-Integration#using-your-openapi-file)
 - [Validating request body](/kodemore/chocs/wiki/OpenAPI-Integration#validating-request-body)
