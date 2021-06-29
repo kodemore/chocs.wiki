@@ -103,5 +103,7 @@ Chocs uses JSON Schema to validate your open api definitions. This means you can
 
 > The only unsupported feature for now is [schema dependencies](https://json-schema.org/understanding-json-schema/reference/object.html#schema-dependencies). If you feel you need this feature, please feel free to raise feature request in the issues section or create PR by yourself.
 
-
+> There are some caveats around `allOf` validator:
+> - all object schemas inside `allOf` definition are automatically composed into a single object definition
+> - when combining string validators make sure format validator is the last validator in the pipeline otherwise validation might fail due to string casting
 
