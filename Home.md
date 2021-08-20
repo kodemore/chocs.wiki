@@ -5,22 +5,21 @@ It provides an elegant API for writing fault-proof, extensible microservices.
 ## Features
 
  - AWS Serverless integration
- - Open api integration  
+ - Open api integration (with openapi middleware)
  - Elegant and easy API
  - No additional bloat like built-in template engines, session handlers, etc.
  - Compatible with all WSGI servers
  - Loosely coupled components which can be used separately
- - Multipart body parsing
+ - Multipart body parsing (with parsed-body middleware)
  - Graceful error handling
  - HTTP middleware support
  - Fast routing
- - CLI tool to support your daily tasks
 
 ## Requirements
 
-- Python version 3.7 or better. 
+- Python version 3.8 or better. 
 
-- _Optional `bjoern` package for using `chocs.serve` function._
+- _Optional `bjoern` package for using `chocs.serve` function._ locally. Or one of following wsgi servers: gunicorn, cherrypy, generic wsgi server.
 
 
 
