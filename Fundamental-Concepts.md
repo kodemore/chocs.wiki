@@ -2,7 +2,7 @@
 
 ## Application flow
 
-The following diagram show abstracted `chocs`'s application flow. Presented flow works the same way across different environments (AWS, WSGI, etc).
+The following diagram shows abstracted `chocs`'s application flow. Presented flow works the same way across different environments (AWS, WSGI, etc).
 
 ![Application Flow](https://user-images.githubusercontent.com/578333/108623389-27894000-743f-11eb-830d-b991cae88966.png)
 
