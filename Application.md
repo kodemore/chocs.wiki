@@ -72,6 +72,17 @@ More about middleware can be found in the following [link](/kodemore/chocs/wiki/
 
 ## Dynamically loading modules
 
-This is just a helper method and circular dependencies problem should be considered while using this feature. It is recommended to keep your application definition in a separate module. 
+`Application.use` is a helper method that allows dynamical module loading, usually you need to load modules which contain controllers definitions only. While using this feature you should keep in mind possible circular dependencies problem, thus it is recommended to keep your application instance in a separate module. 
 
-Example can be found in [`/examples/loading_modules`](/kodemore/chocs/examples/loading_modules) directory
+The following example presents how to load multiple sub-modules from `base_module.routes` module. 
+
+```python
+import chocs
+
+my_app = chocs.Application()
+
+my_app.use("base_module.routes.*")  # asterisk is used to load all submodules from `/base_module/routes` directory
+
+```
+
+More examples can be found in [`/examples/loading_modules`](/kodemore/chocs/examples/loading_modules) directory.
