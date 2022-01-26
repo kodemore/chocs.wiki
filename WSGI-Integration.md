@@ -2,6 +2,8 @@
 
 Fast And Ultra-Lightweight HTTP/1.1 WSGI Server, if you haven't heard about it, I highly recommend to [check it out](https://github.com/jonashaag/bjoern).
 
+> Keep in mind `bjoern` relies on `libev-dev`, make sure it is installed and avaialable in your system. More information about bjoern and libev can be [found here.](https://github.com/jonashaag/bjoern/issues/166)
+
 `main.py`
 ```
 import chocs
